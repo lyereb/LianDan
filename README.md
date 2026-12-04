@@ -1,6 +1,6 @@
 # 炼丹修仙（H5 竖屏单炉炼丹游戏）
 
-一款面向移动端竖屏体验的 2D 中国风 Q 版单人修仙炼丹 H5 游戏。基于 **React 19 + TypeScript + Vite + Tailwind CSS v4** 构建，成绩和丹录保存在本地浏览器。
+一款面向移动端竖屏体验的 2D 中国风 Q 版修仙炼丹 H5 游戏。基于 **React 19 + TypeScript + Vite + Tailwind CSS v4** 构建，支持独立单机和 WhackGameSDK 社群双人 PK。
 
 ## 核心玩法亮点
 
@@ -22,7 +22,7 @@
 
 ```bash
 # 1. 安装依赖
-npm ci
+npm install
 
 # 2. 本地开发运行（支持手机局域网访问）
 npm run dev -- --host 0.0.0.0 --port 5173
@@ -34,7 +34,12 @@ npm run test:engine
 npm run build
 ```
 
-构建后可以用 `npm run preview` 预览，也可以将 `dist/` 的内容部署到静态站点。
+## 双人 PK 与打包
+
+- 普通链接进入单机。房间链接携带 `group_id`、`game_id`、`chat_room_id`（也支持 `id`），进入 SDK 大厅。
+- SDK 开局倒数结束后开始 60 秒计时。选火计入总时间，前 10 秒内未确认就用当前选中的异火开炉。双方各炼一炉，可提前收丹，时间到自动出炉。
+- 房间配置一项 `SCORE` 规则，分高者胜（`result_direction: 2`）。成丹的灵石估价就是整数分，炸炉计 0 分。本地结算页展示 5 秒后自动提交，随后由 SDK 显示对战结算。
+- 安装依赖后，在 Windows 执行 `打包游戏.cmd --no-pause`，构建并生成 `release/Game-test.zip` 和 `release/Game.zip`。发布版本和竖屏配置维护在 `public/sdk.config.json`。
 
 ## 目录说明
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FIRES } from '../data/fires';
 import {
   getPillGrade,
@@ -7,7 +7,6 @@ import {
   getVisualStage,
   PILL_PATHS,
 } from '../data/paths';
-import { getFurnaceScore } from '../engine/alchemyEngine';
 import type { FurnaceState } from '../types';
 import { FireArtIcon } from './FireIcons';
 import { QualityBadge } from './QualityBadge';
@@ -20,21 +19,37 @@ export function getPillImageUrl(pathId: string, tier: number): string {
 
 interface SettleModalProps {
   state: FurnaceState;
+  score: number;
+  onPkFinish?: (score: number) => void;
   onBack: () => void;
   onOpenRecords: () => void;
 }
 
 export const SettleModal: React.FC<SettleModalProps> = ({
   state,
+  score,
+  onPkFinish,
   onBack,
   onOpenRecords,
 }) => {
   const isRuined = state.phase === 'settled_ruined';
   const pillName = getPillName(state.pathId, state.tier);
-  const score = getFurnaceScore(state);
   const path = PILL_PATHS[state.pathId];
   const fire = FIRES[state.fireId];
   const grade = getPillGrade(state.tier, isRuined);
+
+  useEffect(() => {
+    if (!onPkFinish) return;
+
+    let timer: number | undefined;
+    const frame = window.requestAnimationFrame(() => {
+      timer = window.setTimeout(() => onPkFinish(score), 5000);
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [onPkFinish, score]);
 
   return (
     <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#0f1318]/84 px-6 text-center backdrop-blur-[3px]">
@@ -97,7 +112,7 @@ export const SettleModal: React.FC<SettleModalProps> = ({
           <span>{fire.name}</span>
         </div>
 
-        {!isRuined && (
+        {(!isRuined || onPkFinish) && (
           <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border-2 border-[#fbbf24] bg-black/45 px-4 py-1 text-[20px] font-black text-[#fde047]">
             <SpiritStoneIcon className="h-5 w-5" />
             <span>{score.toLocaleString()}</span>
@@ -105,20 +120,24 @@ export const SettleModal: React.FC<SettleModalProps> = ({
           </div>
         )}
 
-        <div className="mt-6 flex w-full items-center gap-3">
-          <button
-            onClick={onOpenRecords}
-            className="q-btn-mint rounded-2xl px-5 py-3 text-[16px] font-black"
-          >
-            丹录
-          </button>
-          <button
-            onClick={onBack}
-            className="q-btn-yellow flex-1 rounded-2xl py-3 text-[19px] font-black tracking-[0.2em]"
-          >
-            返回
-          </button>
-        </div>
+        {onPkFinish ? (
+          <p className="mt-6 text-sm font-bold text-[#e5e7eb]">成绩将在 5 秒后自动提交</p>
+        ) : (
+          <div className="mt-6 flex w-full items-center gap-3">
+            <button
+              onClick={onOpenRecords}
+              className="q-btn-mint rounded-2xl px-5 py-3 text-[16px] font-black"
+            >
+              丹录
+            </button>
+            <button
+              onClick={onBack}
+              className="q-btn-yellow flex-1 rounded-2xl py-3 text-[19px] font-black tracking-[0.2em]"
+            >
+              返回
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

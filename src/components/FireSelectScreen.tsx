@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { FIRE_LIST, FIRES } from '../data/fires';
 import type { FireId } from '../types';
 import { FireArtIcon, StatIcon } from './FireIcons';
 
 interface FireSelectScreenProps {
-  initialFireId: FireId;
-  onBack: () => void;
+  selected: FireId;
+  onSelect: (fireId: FireId) => void;
+  onBack?: () => void;
   onConfirm: (fireId: FireId) => void;
+  timeLeft?: number;
 }
 
 /** 每个异火专属卡片装饰纹理（花瓣 / 冰晶 / 莲叶 / 电环 / 星辰） */
@@ -54,32 +56,37 @@ const FireCardPattern: React.FC<{ id: FireId }> = ({ id }) => {
 };
 
 export const FireSelectScreen: React.FC<FireSelectScreenProps> = ({
-  initialFireId,
+  selected,
+  onSelect,
   onBack,
   onConfirm,
+  timeLeft,
 }) => {
-  const [selected, setSelected] = useState<FireId>(initialFireId);
   const currentFire = FIRES[selected];
 
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden px-3">
       {/* 顶部返回 + 极简标题 */}
       <div className="safe-top relative z-20 flex items-center justify-between pb-2">
-        <button
-          onClick={onBack}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-[2px] active:scale-92"
-          aria-label="返回首页"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
+        {onBack ? (
+          <button
+            onClick={onBack}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-[2px] active:scale-92"
+            aria-label="返回首页"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+        ) : <span className="w-9" />}
 
         <h2 className="q-text-stroke text-[23px] font-black leading-none tracking-[0.14em] text-[#fff6d6]">
           择取异火
         </h2>
 
-        <span className="w-9" />
+        <span className="w-9 text-right text-sm font-bold tabular-nums text-[#fff6d6]">
+          {timeLeft !== undefined && `${timeLeft} 秒`}
+        </span>
       </div>
 
       {/* 5 种专属风格异火卡片（独特造型 SVG + 独立主题纹理 + 图标化属性胶囊） */}
@@ -89,7 +96,7 @@ export const FireSelectScreen: React.FC<FireSelectScreenProps> = ({
           return (
             <button
               key={fire.id}
-              onClick={() => setSelected(fire.id)}
+              onClick={() => onSelect(fire.id)}
               className="relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border-[2.5px] p-2.5 text-left transition active:scale-[0.98]"
               style={{
                 background: fire.cardBg,

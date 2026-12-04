@@ -30,6 +30,7 @@ import {
   computeProbabilities,
   createNewFurnace,
   fireFurnace,
+  getFurnaceScore,
   harvestPill,
   useItem,
 } from './engine/alchemyEngine';
@@ -37,6 +38,7 @@ import { appendRecord, clearRecords, loadRecords } from './engine/recordStore';
 import type { AlchemyRecord, FireId, FurnaceState, ItemId } from './types';
 
 const FURNACE_DURATION_SEC = 60;
+const PK_FIRE_SELECTION_SEC = 10;
 const DEFAULT_FIRE_ID: FireId = 'fire_guling';
 
 type ScreenMode = 'start' | 'select_fire' | 'playing';
@@ -48,12 +50,20 @@ interface FloatingCallout {
   tone: 'surge' | 'upgrade' | 'guard' | 'explode' | 'item';
 }
 
-export default function App() {
-  const [screen, setScreen] = useState<ScreenMode>('start');
+interface PkRound {
+  startedAt: number;
+  finish: (score: number) => void;
+}
+
+export default function App({ pkRound }: { pkRound?: PkRound }) {
+  const [screen, setScreen] = useState<ScreenMode>(pkRound ? 'select_fire' : 'start');
   const [lastFireId, setLastFireId] = useState<FireId>(DEFAULT_FIRE_ID);
+  const [selectedFireId, setSelectedFireId] = useState<FireId>(DEFAULT_FIRE_ID);
   const [state, setState] = useState<FurnaceState>(() => createNewFurnace(DEFAULT_FIRE_ID));
   const [timeLeft, setTimeLeft] = useState<number>(FURNACE_DURATION_SEC);
-  const [deadline, setDeadline] = useState<number | null>(null);
+  const [deadline, setDeadline] = useState<number | null>(
+    pkRound ? pkRound.startedAt + FURNACE_DURATION_SEC * 1000 : null,
+  );
   const [records, setRecords] = useState<AlchemyRecord[]>(() => loadRecords());
   const [recordsOpen, setRecordsOpen] = useState(false);
   const [gradesOpen, setGradesOpen] = useState(false);
@@ -89,6 +99,10 @@ export default function App() {
 
   const isSettled = state.phase !== 'playing';
   const isRunningFurnace = screen === 'playing' && !isSettled;
+  const isCounting = isRunningFurnace || (Boolean(pkRound) && screen === 'select_fire');
+  const selectionTimeLeft = pkRound
+    ? Math.max(0, timeLeft - (FURNACE_DURATION_SEC - PK_FIRE_SELECTION_SEC))
+    : undefined;
 
   // 进入首页即尝试自动播放 BGM，兼容微信 & 手机浏览器首次交互自动解锁
   useEffect(() => {
@@ -132,7 +146,7 @@ export default function App() {
 
   // 从截止时间计算剩余时间，页面挂起或计时回调延迟时也不会延长一局。
   useEffect(() => {
-    if (!isRunningFurnace || deadline === null) return;
+    if (!isCounting || deadline === null) return;
 
     let timer: number | undefined;
     let previousSeconds = FURNACE_DURATION_SEC;
@@ -151,7 +165,7 @@ export default function App() {
 
     tick();
     return () => window.clearTimeout(timer);
-  }, [deadline, isRunningFurnace]);
+  }, [deadline, isCounting]);
 
   useEffect(() => {
     if (isRunningFurnace && timeLeft === 0) {
@@ -220,20 +234,29 @@ export default function App() {
   const handleGoSelectFire = useCallback(() => {
     sfx.startBgm();
     sfx.playUseCard();
+    setSelectedFireId(lastFireId);
     setScreen('select_fire');
-  }, []);
+  }, [lastFireId]);
 
   // 选定异火后正式开炉
   const handleStartWithFire = useCallback((fireId: FireId) => {
     sfx.playStartFurnace();
     setLastFireId(fireId);
     setState(createNewFurnace(fireId));
-    setDeadline(performance.now() + FURNACE_DURATION_SEC * 1000);
-    setTimeLeft(FURNACE_DURATION_SEC);
+    if (!pkRound) {
+      setDeadline(performance.now() + FURNACE_DURATION_SEC * 1000);
+      setTimeLeft(FURNACE_DURATION_SEC);
+    }
     setBurst({ key: 0, type: null });
     setCallout(null);
     setScreen('playing');
-  }, []);
+  }, [pkRound]);
+
+  useEffect(() => {
+    if (screen === 'select_fire' && selectionTimeLeft === 0) {
+      handleStartWithFire(selectedFireId);
+    }
+  }, [handleStartWithFire, screen, selectedFireId, selectionTimeLeft]);
 
   const canAct = () => isRunningFurnace && deadline !== null && performance.now() < deadline;
 
@@ -358,9 +381,11 @@ export default function App() {
 
         {screen === 'select_fire' && (
           <FireSelectScreen
-            initialFireId={lastFireId}
-            onBack={() => setScreen('start')}
+            selected={selectedFireId}
+            onSelect={setSelectedFireId}
+            onBack={pkRound ? undefined : () => setScreen('start')}
             onConfirm={handleStartWithFire}
+            timeLeft={selectionTimeLeft}
           />
         )}
 
@@ -470,16 +495,18 @@ export default function App() {
                     </svg>
                   </button>
 
-                  <button
-                    onClick={() => setScreen('start')}
-                    title="返回首页"
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-black/32 text-[#ffe9b5] backdrop-blur-[2px] active:scale-92"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 10.5 12 3l9 7.5" />
-                      <path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10" />
-                    </svg>
-                  </button>
+                  {!pkRound && (
+                    <button
+                      onClick={() => setScreen('start')}
+                      title="返回首页"
+                      className="flex h-7 w-7 items-center justify-center rounded-full bg-black/32 text-[#ffe9b5] backdrop-blur-[2px] active:scale-92"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M3 10.5 12 3l9 7.5" />
+                        <path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10" />
+                      </svg>
+                    </button>
+                  )}
                 </div>
 
                 {/* 醒目 60 秒倒计时胶囊 */}
@@ -744,12 +771,14 @@ export default function App() {
             {isSettled && (
               <SettleModal
                 state={state}
+                score={getFurnaceScore(state)}
+                onPkFinish={pkRound?.finish}
                 onBack={() => setScreen('start')}
                 onOpenRecords={() => setRecordsOpen(true)}
               />
             )}
 
-            {tooltip && (
+            {tooltip && !(pkRound && isSettled) && (
               <InspectTooltip
                 title={tooltip.title}
                 subtitle={tooltip.subtitle}
@@ -768,7 +797,7 @@ export default function App() {
         />
 
         <PillGradeModal
-          open={gradesOpen}
+          open={gradesOpen && !(pkRound && isSettled)}
           currentTier={screen === 'playing' ? state.tier : undefined}
           onClose={() => setGradesOpen(false)}
         />

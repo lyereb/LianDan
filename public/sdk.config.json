@@ -1,0 +1,10 @@
+{
+  "version": "1.01",
+  "orientation": "portrait",
+  "title": "炼丹修仙",
+  "lobby": {
+    "mode": "duel",
+    "rules": "双方各炼一炉，选火和炼丹共限时 60 秒。10 秒内未确认异火时，自动用当前选中的异火开炉。\n可提前收丹，时间到自动出炉。以成丹的灵石估价计分，炸炉得 0 分，分高者获胜。",
+    "iconUrl": "./assets/cauldron_q.png"
+  }
+}

@@ -2,14 +2,9 @@
 # 1. Copy background image as bg_alchemy_room.jpg
 # 2. BFS flood-fill matte solid white background into transparent PNG with soft anti-aliased edge
 
-param(
-    [Parameter(Mandatory = $true)]
-    [string]$SourceDirectory
-)
-
 Add-Type -AssemblyName System.Drawing
 
-$srcDir = (Resolve-Path -LiteralPath $SourceDirectory -ErrorAction Stop).Path
+$srcDir = 'C:\Users\nichol\.gemini\antigravity\brain\ea39d92e-daa9-4a10-b198-fde1d6a8fc8a'
 $dstDir = Join-Path $PSScriptRoot '..\public\assets'
 New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
 

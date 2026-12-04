@@ -14,7 +14,8 @@
     "@fontsource/ma-shan-zheng": "^5.3.1",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "whack-game-sdk": "file:vendor/whack-game-sdk-0.1.46.tgz"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.4",
