@@ -1,0 +1,768 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  .safe-top {
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+  .safe-bottom {
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  .touch-scroll-x {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+}
+
+.font-brush {
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", cursive, serif;
+}
+
+.font-ui {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+.font-serif-cn {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+/* ================= 参考图1~6：Q版修仙微信小游戏 · 超清干净UI材质 ================= */
+
+/* Q版清晰深棕描边白字 */
+.q-text-stroke {
+  text-shadow:
+    -1.2px -1.2px 0 #2f1b0d,
+    1.2px -1.2px 0 #2f1b0d,
+    -1.2px 1.2px 0 #2f1b0d,
+    1.2px 1.2px 0 #2f1b0d,
+    0 2px 0 #2f1b0d;
+}
+
+/* 图2 同款：醒目橙色粗描边倒计时数字 */
+.q-timer-orange {
+  color: #ff8e2b;
+  text-shadow:
+    -1.5px -1.5px 0 #3d1805,
+    1.5px -1.5px 0 #3d1805,
+    -1.5px 1.5px 0 #3d1805,
+    1.5px 1.5px 0 #3d1805,
+    0 2.5px 0 #3d1805;
+}
+
+/* 图4/图5 同款：干净纯净奶白信息板 + 利落细边 */
+.q-clean-panel {
+  background: rgba(251, 248, 240, 0.96);
+  border: 2px solid #2d5c54;
+  color: #2c3533;
+  box-shadow:
+    0 3px 0 rgba(29, 64, 58, 0.28),
+    0 6px 16px rgba(16, 30, 26, 0.24);
+}
+
+/* 图1 & 图5 同款：饱满明黄粗描边圆角主按钮（炼制/引火） */
+.q-btn-yellow {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffe45e 0%, #ffd02b 58%, #f2b418 100%);
+  border: 2px solid #3d240b;
+  color: #4a2306;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 240, 0.8),
+    0 3px 0 #3d240b,
+    0 5px 10px rgba(32, 16, 4, 0.3);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.q-btn-yellow:active:not(:disabled) {
+  transform: translateY(2.5px);
+  box-shadow:
+    inset 0 1px 2px rgba(130, 74, 8, 0.35),
+    0 1px 0 #3d240b;
+}
+
+/* 图4 同款：清爽薄荷绿粗描边圆角按钮（收丹/升级） */
+.q-btn-mint {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #6ef0b0 0%, #3ed48d 58%, #29b574 100%);
+  border: 2px solid #164734;
+  color: #0f3827;
+  box-shadow:
+    inset 0 2px 0 rgba(235, 255, 244, 0.8),
+    0 3px 0 #164734,
+    0 5px 10px rgba(16, 54, 38, 0.28);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.q-btn-mint:active:not(:disabled) {
+  transform: translateY(2.5px);
+  box-shadow:
+    inset 0 1px 2px rgba(14, 72, 48, 0.35),
+    0 1px 0 #164734;
+}
+
+/* 丹定态：晶亮天青粗描边按钮 */
+.q-btn-trance {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #74f5ec 0%, #30d5cb 58%, #17b0a9 100%);
+  border: 2px solid #0d4547;
+  color: #062e30;
+  box-shadow:
+    inset 0 2px 0 rgba(240, 255, 255, 0.85),
+    0 3px 0 #0d4547,
+    0 0 18px rgba(64, 232, 220, 0.65);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.q-btn-trance:active:not(:disabled) {
+  transform: translateY(2.5px);
+  box-shadow: 0 1px 0 #0d4547;
+}
+
+/* 图1 & 图4 同款：清爽圆角小卡（符散手牌） */
+.q-item-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f5efe0 100%);
+  border: 2px solid #4a3520;
+  border-radius: 12px;
+  color: #362110;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    0 2.5px 0 #4a3520;
+  transition: transform 0.08s ease;
+}
+.q-item-card:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 0.5px 0 #4a3520;
+}
+
+/* 图4 顶部同款：深色半透圆角数字胶囊 */
+.q-top-pill {
+  background: rgba(20, 22, 26, 0.68);
+  border: 1.5px solid rgba(255, 242, 204, 0.32);
+  backdrop-filter: blur(3px);
+}
+
+/* 中国手写水墨鎏金大标题（无底框，自带厚重墨边与仙光浮雕） */
+.title-ink-gold {
+  background: linear-gradient(180deg, #fffdf0 0%, #ffe68e 42%, #f4b238 78%, #d47916 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #4e1f06;
+  filter: drop-shadow(0 3px 0 #4d1d05) drop-shadow(0 6px 12px rgba(24, 7, 1, 0.92))
+    drop-shadow(0 0 22px rgba(255, 204, 72, 0.78));
+}
+
+/* 古风展开宣纸木轴横卷 */
+.xianxia-scroll-paper {
+  background: linear-gradient(
+    90deg,
+    #d7b67c 0%,
+    #f6e8c8 7%,
+    #fbf2db 50%,
+    #f6e8c8 93%,
+    #d7b67c 100%
+  );
+  border-top: 2px solid #9f6a29;
+  border-bottom: 2px solid #8a561c;
+  box-shadow:
+    inset 0 2px 5px rgba(125, 76, 24, 0.28),
+    inset 0 -2px 5px rgba(125, 76, 24, 0.28),
+    0 5px 14px rgba(26, 10, 3, 0.55);
+}
+
+.xianxia-scroll-rod {
+  background: linear-gradient(180deg, #e5b762 0%, #9b5220 18%, #6e3310 55%, #9b5220 82%, #e5b762 100%);
+  border: 1.5px solid #4a1e08;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 240, 198, 0.55),
+    0 3px 8px rgba(18, 6, 1, 0.65);
+}
+
+/* ================= 参考图1~3：清雅素绢 · 温润低饱和国风UI体系 ================= */
+
+/* 柔和素绢浅米白卡片（参考图1：干净留白、细金边、不厚重） */
+.silk-card {
+  background: linear-gradient(180deg, rgba(253, 246, 233, 0.94) 0%, rgba(244, 231, 205, 0.93) 100%);
+  border: 1px solid rgba(196, 152, 86, 0.82);
+  color: #4a2a14;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 248, 0.92),
+    0 4px 14px rgba(24, 12, 4, 0.24);
+}
+
+/* 参考图1大面板：奶油米杏色弹窗底 */
+.silk-modal {
+  background: linear-gradient(180deg, #fcf4e4 0%, #f4e4c7 100%);
+  border: 1.5px solid #d4a662;
+  color: #4a2a14;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 252, 245, 0.85),
+    0 12px 32px rgba(18, 9, 3, 0.55);
+}
+
+/* 参考图1：纤细淡金顶栏 */
+.silk-modal-header {
+  background: linear-gradient(180deg, #fffaf0 0%, #f3dfb9 100%);
+  border-bottom: 1px solid rgba(202, 158, 92, 0.55);
+}
+
+/* 参考图1 & 图3：温润蜜糖金玉简主按钮（柔和高级、绝不刺眼） */
+.silk-btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fae096 0%, #f0b854 55%, #de9634 100%);
+  border: 1.5px solid #c27c22;
+  color: #4f2308;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 252, 235, 0.88),
+    inset 0 -2px 4px rgba(168, 94, 16, 0.25),
+    0 3px 10px rgba(32, 16, 4, 0.28);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.silk-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.silk-btn-gold:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.98);
+}
+
+/* 柔和青玉次按钮（收丹） */
+.silk-btn-jade {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e5f5ee 0%, #c1e4d4 58%, #9fd2bc 100%);
+  border: 1.5px solid #599c7f;
+  color: #164a37;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+    0 3px 10px rgba(20, 44, 34, 0.24);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.silk-btn-jade:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.98);
+}
+
+/* 清雅碧玉丹定主按钮 */
+.silk-btn-trance {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #9cf0e0 0%, #4ec4b2 55%, #2b9c8e 100%);
+  border: 1.5px solid #e9cf82;
+  color: #093b35;
+  box-shadow:
+    inset 0 1.5px 0 rgba(242, 255, 252, 0.85),
+    0 0 18px rgba(72, 212, 192, 0.55);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.silk-btn-trance:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.98);
+}
+
+/* 参考图2：轻盈圆形悬浮丹器槽（空槽） */
+.orbit-relic-empty {
+  background: rgba(28, 17, 11, 0.44);
+  border: 1.5px solid rgba(240, 210, 146, 0.68);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+/* 参考图2：轻盈圆形丹器玉佩（已装备） */
+.orbit-relic-filled {
+  background: radial-gradient(circle at 35% 28%, #fffaf0 0%, #f1ddb5 68%, #dfc088 100%);
+  border: 1.5px solid #c99242;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 10px rgba(22, 10, 4, 0.38);
+}
+
+/* 柔和素绢符散小卡 */
+.silk-talisman {
+  background: linear-gradient(180deg, #fffaf0 0%, #f5e6c8 100%);
+  border: 1px solid #cfa058;
+  border-radius: 10px;
+  color: #4a2812;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 6px rgba(28, 14, 5, 0.24);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.silk-talisman:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.97);
+}
+
+/* ================= 梦幻西游风 · 唐风Q版明快UI材质系统 ================= */
+
+/* 红木鎏金雕花外框（梦幻主面板壳体） */
+.mh-wood-frame {
+  background: linear-gradient(180deg, #8b4b23 0%, #633114 48%, #4d230d 100%);
+  border: 2px solid #f0c66e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 198, 0.55),
+    inset 0 -2px 4px rgba(38, 14, 4, 0.72),
+    0 4px 12px rgba(24, 10, 4, 0.52);
+}
+
+/* 象牙宣纸明亮内页（梦幻标志性米黄内容面板） */
+.mh-ivory-panel {
+  background: linear-gradient(180deg, #fcf5e3 0%, #f4e4c2 60%, #ecd6ab 100%);
+  border: 1.5px solid #c69245;
+  color: #4a2811;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 246, 0.9),
+    inset 0 -2px 5px rgba(154, 102, 39, 0.22),
+    0 3px 10px rgba(32, 14, 5, 0.35);
+}
+
+/* 半透温润暖木栏（用于叠加背景不显黑闷） */
+.mh-warm-bar {
+  background: linear-gradient(180deg, rgba(114, 62, 29, 0.92) 0%, rgba(77, 39, 17, 0.94) 100%);
+  border: 1.5px solid #ebbf67;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 194, 0.45),
+    0 3px 10px rgba(20, 8, 2, 0.45);
+}
+
+/* 梦幻经典头像金边圆框 */
+.mh-avatar-ring {
+  background: radial-gradient(circle at 32% 28%, #fff4cf 0%, #d99b38 45%, #8f4f16 100%);
+  border: 2px solid #ffe7a3;
+  box-shadow:
+    inset 0 0 4px rgba(68, 28, 6, 0.6),
+    0 3px 8px rgba(0, 0, 0, 0.48);
+}
+
+/* 梦幻经典凹槽属性条底（蓝晶神识条/灵石条） */
+.mh-meter-track {
+  background: linear-gradient(180deg, #2d180c 0%, #482815 100%);
+  border: 1.5px solid #d4a14d;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* 梦幻经典圆润琉璃功能图标按钮（带顶部月牙高光） */
+.mh-circle-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #64b4eb 0%, #2f7ec0 54%, #1e5991 100%);
+  border: 2px solid #f7d98b;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(10, 32, 58, 0.85);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    0 3px 0 #143c63,
+    0 4px 8px rgba(0, 0, 0, 0.42);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.mh-circle-btn::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 14%;
+  right: 14%;
+  height: 38%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+.mh-circle-btn:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+.mh-circle-btn-amber {
+  background: linear-gradient(180deg, #f8bc46 0%, #de7c1b 55%, #b5540c 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 248, 210, 0.55),
+    0 3px 0 #6e3006,
+    0 4px 8px rgba(0, 0, 0, 0.42);
+}
+
+/* 梦幻经典红底金边大叉关闭按钮 */
+.mh-close-btn {
+  background: linear-gradient(180deg, #f0604c 0%, #c82b1d 55%, #991a10 100%);
+  border: 2px solid #fce094;
+  color: #fff8e6;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 232, 224, 0.55),
+    0 2px 0 #661009,
+    0 3px 6px rgba(0, 0, 0, 0.45);
+}
+.mh-close-btn:active {
+  transform: translateY(1.5px) scale(0.94);
+}
+
+/* 梦幻经典道具格子 / 签池格（明朗内嵌方格） */
+.mh-item-slot {
+  position: relative;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 0 rgba(255, 250, 232, 0.45),
+    0 2px 4px rgba(40, 18, 6, 0.25);
+}
+
+/* 梦幻经典装备/法宝槽（左右丹器格） */
+.mh-equip-slot {
+  background: linear-gradient(180deg, rgba(251, 241, 216, 0.92) 0%, rgba(235, 212, 166, 0.94) 100%);
+  border: 2px solid #c99242;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 252, 242, 0.72),
+    inset 0 -3px 6px rgba(145, 92, 34, 0.25),
+    0 3px 8px rgba(24, 10, 3, 0.42);
+}
+.mh-equip-slot-empty {
+  background: linear-gradient(180deg, rgba(102, 56, 26, 0.78) 0%, rgba(72, 37, 15, 0.82) 100%);
+  border: 2px solid #d4a14e;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 6px rgba(30, 12, 4, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* 梦幻经典黄绢符箓小卡 */
+.mh-talisman-card {
+  position: relative;
+  background: linear-gradient(180deg, #fff8e2 0%, #f6e1ad 62%, #ebd08c 100%);
+  border: 1.5px solid #b57a29;
+  border-radius: 10px;
+  color: #4a240e;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    0 3px 0 #8a5518,
+    0 4px 8px rgba(24, 10, 3, 0.32);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.mh-talisman-card:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.mh-talisman-card:active:not(:disabled) {
+  transform: translateY(2px) scale(0.96);
+  box-shadow:
+    inset 0 1px 2px rgba(110, 62, 16, 0.35),
+    0 1px 0 #8a5518;
+}
+
+/* 梦幻招牌：饱满金橙高光立体大按钮（引火淬丹） */
+.mh-btn-orange {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffbe42 0%, #f2821c 48%, #d64e12 100%);
+  border: 2px solid #fff0b8;
+  color: #ffffff;
+  text-shadow: 0 2px 2px rgba(128, 34, 4, 0.88);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 232, 0.72),
+    inset 0 -3px 5px rgba(138, 34, 6, 0.55),
+    0 4px 0 #8a2c08,
+    0 6px 14px rgba(196, 68, 12, 0.45);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+}
+.mh-btn-orange::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6%;
+  right: 6%;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+.mh-btn-orange:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.mh-btn-orange:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(120, 28, 4, 0.55),
+    0 1px 0 #8a2c08,
+    0 2px 6px rgba(196, 68, 12, 0.4);
+}
+
+/* 梦幻招牌：翠玉高光立体大按钮（收丹出炉） */
+.mh-btn-green {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #62d179 0%, #34a652 50%, #1e7d3a 100%);
+  border: 2px solid #e7f9c8;
+  color: #ffffff;
+  text-shadow: 0 2px 2px rgba(12, 74, 30, 0.88);
+  box-shadow:
+    inset 0 2px 0 rgba(235, 255, 232, 0.65),
+    inset 0 -3px 5px rgba(14, 72, 30, 0.55),
+    0 4px 0 #145427,
+    0 6px 12px rgba(16, 78, 34, 0.42);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+}
+.mh-btn-green::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 8%;
+  right: 8%;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+.mh-btn-green:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.mh-btn-green:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(12, 68, 28, 0.55),
+    0 1px 0 #145427;
+}
+
+/* 梦幻招牌：天青仙韵高光大按钮（丹定续火） */
+.mh-btn-trance {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #4ce6cb 0%, #19a99d 50%, #0e7675 100%);
+  border: 2px solid #fff4bf;
+  color: #ffffff;
+  text-shadow: 0 2px 2px rgba(6, 62, 62, 0.9);
+  box-shadow:
+    inset 0 2px 0 rgba(230, 255, 250, 0.72),
+    inset 0 -3px 5px rgba(6, 64, 66, 0.55),
+    0 4px 0 #094f50,
+    0 0 22px rgba(58, 235, 206, 0.68);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+}
+.mh-btn-trance::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6%;
+  right: 6%;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+.mh-btn-trance:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(6, 64, 66, 0.6),
+    0 1px 0 #094f50,
+    0 0 12px rgba(58, 235, 206, 0.5);
+}
+
+/* 梦幻经典红底金边小徽标 */
+.mh-badge-red {
+  background: linear-gradient(180deg, #e84e3c 0%, #b82418 100%);
+  border: 1.5px solid #fde194;
+  color: #fff8e6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* 梦幻弹窗顶部卷云标题匾 */
+.mh-modal-header {
+  background: linear-gradient(180deg, #9c5224 0%, #6f3513 100%);
+  border-bottom: 2px solid #e6b75e;
+  box-shadow: inset 0 1.5px 0 rgba(255, 236, 186, 0.5);
+}
+
+/* 国风滚动条 */
+.custom-scroll::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(140, 86, 36, 0.15);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(186, 128, 52, 0.72);
+  border-radius: 999px;
+}
+
+/* ================= 爽感关键帧动画 ================= */
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) scale(1.03);
+  }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cauldronCharge {
+  0% { transform: scale(1, 1) translateY(0); }
+  22% { transform: scale(1.07, 0.92) translateY(5px); }
+  45% { transform: scale(0.95, 1.07) translateY(-6px) rotate(-2deg); }
+  68% { transform: scale(1.04, 0.97) translateY(2px) rotate(1.5deg); }
+  100% { transform: scale(1, 1) translateY(0) rotate(0deg); }
+}
+
+@keyframes cauldronGreat {
+  0% { transform: scale(1) translateY(0); }
+  18% { transform: scale(1.12, 0.88) translateY(7px); }
+  42% { transform: scale(0.94, 1.12) translateY(-12px); filter: brightness(1.42) drop-shadow(0 0 24px rgba(255,212,70,0.9)); }
+  68% { transform: scale(1.05, 0.96) translateY(2px); }
+  100% { transform: scale(1) translateY(0); filter: brightness(1); }
+}
+
+@keyframes boomShake {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  12% { transform: translate(-10px, -7px) rotate(-6deg) scale(1.1); }
+  26% { transform: translate(10px, 7px) rotate(6deg) scale(0.92); }
+  42% { transform: translate(-8px, 5px) rotate(-4deg) scale(1.06); }
+  60% { transform: translate(6px, -4px) rotate(3deg) scale(0.96); }
+  80% { transform: translate(-3px, 2px) rotate(-1.5deg); }
+}
+
+@keyframes screenHitShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 3px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-3px, -2px); }
+  80% { transform: translate(3px, 2px); }
+}
+
+@keyframes trancePulse {
+  0%, 100% {
+    box-shadow: inset 0 0 26px rgba(56, 232, 204, 0.55), inset 0 0 64px rgba(255, 214, 96, 0.35);
+  }
+  50% {
+    box-shadow: inset 0 0 44px rgba(56, 232, 204, 0.9), inset 0 0 90px rgba(255, 214, 96, 0.65);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pillAscend {
+  0% {
+    transform: scale(0.68) translateY(16px);
+    filter: brightness(2.3) drop-shadow(0 0 32px rgba(255, 224, 102, 1));
+  }
+  45% {
+    transform: scale(1.26) translateY(-14px);
+    filter: brightness(1.55) drop-shadow(0 0 34px rgba(255, 224, 102, 0.9));
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes calloutFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.55);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.14);
+  }
+  32% {
+    opacity: 1;
+    transform: translate(-50%, -12px) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46px) scale(0.95);
+  }
+}
+
+@keyframes flashFade {
+  0% { opacity: 0.72; }
+  100% { opacity: 0; }
+}
+
+@keyframes orbitGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes urgentEdgeBlink {
+  0%, 100% {
+    box-shadow: inset 0 0 28px rgba(235, 38, 30, 0.35), inset 0 0 65px rgba(220, 30, 20, 0.2);
+  }
+  50% {
+    box-shadow: inset 0 0 56px rgba(255, 52, 38, 0.92), inset 0 0 115px rgba(230, 24, 18, 0.58);
+  }
+}
+
+@keyframes bigCountdownPop {
+  0% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+  20% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 0.12;
+    transform: scale(0.84);
+  }
+}
+
+.animate-urgent-edge {
+  animation: urgentEdgeBlink 0.65s ease-in-out infinite;
+}
+
+.animate-big-countdown {
+  animation: bigCountdownPop 0.96s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-orbit-glow {
+  animation: orbitGlow 2.6s ease-in-out infinite;
+}
+
+.animate-float-slow { animation: floatSlow 3s ease-in-out infinite; }
+.animate-spin-slow { animation: spinSlow 24s linear infinite; }
+.animate-spin-fast { animation: spinSlow 8s linear infinite; }
+.animate-cauldron-charge { animation: cauldronCharge 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.animate-cauldron-great { animation: cauldronGreat 0.56s cubic-bezier(0.22, 1, 0.36, 1); }
+.animate-boom-shake { animation: boomShake 0.6s ease-in-out; }
+.animate-screen-shake { animation: screenHitShake 0.34s ease-in-out; }
+.animate-trance-aura { animation: trancePulse 1.6s ease-in-out infinite; }
+.animate-pop-in { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-pill-ascend { animation: pillAscend 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+.animate-callout { animation: calloutFloat 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-flash-fade { animation: flashFade 0.48s ease-out forwards; }
